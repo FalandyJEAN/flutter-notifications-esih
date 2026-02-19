@@ -35,8 +35,12 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       title: 'Notification Demo',
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: Colors.blueGrey,
+          brightness: Brightness.light,
+        ),
         useMaterial3: true,
+        fontFamily: 'Roboto',
       ),
       home: const HomePage(),
     );
@@ -51,122 +55,80 @@ class HomePage extends StatelessWidget {
     final notificationService = NotificationService();
 
     return Scaffold(
+      backgroundColor: Colors.white,
       appBar: AppBar(
-        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-        title: const Text('Flutter Notification Demo'),
+        backgroundColor: Colors.white,
+        elevation: 0,
+        title: const Text(
+          'Notifications',
+          style: TextStyle(
+            fontSize: 24,
+            fontWeight: FontWeight.w300,
+            color: Colors.black87,
+            letterSpacing: 1.2,
+          ),
+        ),
+        centerTitle: true,
       ),
-      body: Center(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(20.0),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: <Widget>[
-              const Text(
-                'Chwazi yon tip notifikasyon:',
-                textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-              ),
-              const SizedBox(height: 30),
-
-              _buildNotificationButton(
-                context,
-                title: 'Notifikasyon Imedya',
-                description: 'Voye yon notifikasyon touswit.',
-                icon: Icons.notifications_active,
-                onPressed: () => notificationService.showInstantNotification(),
-              ),
-
-              const SizedBox(height: 15),
-
-              _buildNotificationButton(
-                context,
-                title: 'Notifikasyon Pwograme (5s)',
-                description: 'Ap parèt apre 5 segonn.',
-                icon: Icons.timer,
-                onPressed: () =>
-                    notificationService.showScheduledNotification(),
-              ),
-
-              const SizedBox(height: 15),
-
-              _buildNotificationButton(
-                context,
-                title: 'Notifikasyon Repete (Chak minit)',
-                description: 'Ap repete chak minit.',
-                icon: Icons.repeat,
-                onPressed: () =>
-                    notificationService.showRepeatingNotification(),
-              ),
-
-              const SizedBox(height: 15),
-
-              _buildNotificationButton(
-                context,
-                title: 'Gwo Tèks Notifikasyon',
-                description: 'Notifikasyon ki gen anpil tèks.',
-                icon: Icons.text_fields,
-                onPressed: () => notificationService.showBigTextNotification(),
-              ),
-
-              const SizedBox(height: 30),
-
-              ElevatedButton.icon(
-                onPressed: () => notificationService.cancelAllNotifications(),
-                icon: const Icon(Icons.cancel),
-                label: const Text('Anile Tout Notifikasyon'),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.red.shade100,
-                  foregroundColor: Colors.red.shade900,
-                  padding: const EdgeInsets.symmetric(vertical: 15),
+      body: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 16.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            const SizedBox(height: 10),
+            _flatButton(
+              label: 'Notifikasyon Imedya',
+              onPressed: () => notificationService.showInstantNotification(),
+            ),
+            _flatButton(
+              label: 'Pwograme (5s)',
+              onPressed: () => notificationService.showScheduledNotification(),
+            ),
+            _flatButton(
+              label: 'Repete Chak Minit',
+              onPressed: () => notificationService.showRepeatingNotification(),
+            ),
+            _flatButton(
+              label: 'Gwo Tèks',
+              onPressed: () => notificationService.showBigTextNotification(),
+            ),
+            const Spacer(),
+            TextButton(
+              onPressed: () => notificationService.cancelAllNotifications(),
+              child: const Text(
+                'Anile Tout',
+                style: TextStyle(
+                  fontSize: 16,
+                  color: Colors.red,
+                  fontWeight: FontWeight.w400,
+                  letterSpacing: 0.5,
                 ),
               ),
-            ],
-          ),
+            ),
+            const SizedBox(height: 20),
+          ],
         ),
       ),
     );
   }
 
-  Widget _buildNotificationButton(
-    BuildContext context, {
-    required String title,
-    required String description,
-    required IconData icon,
-    required VoidCallback onPressed,
-  }) {
-    return Card(
-      elevation: 4,
-      child: InkWell(
-        onTap: onPressed,
-        borderRadius: BorderRadius.circular(12),
-        child: Padding(
-          padding: const EdgeInsets.all(16.0),
-          child: Column(
-            children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(icon, size: 28, color: Theme.of(context).primaryColor),
-                  const SizedBox(width: 10),
-                  Flexible(
-                    child: Text(
-                      title,
-                      style: const TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 8),
-              Text(
-                description,
-                textAlign: TextAlign.center,
-                style: TextStyle(color: Colors.grey[700]),
-              ),
-            ],
+  Widget _flatButton({required String label, required VoidCallback onPressed}) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12.0),
+      child: OutlinedButton(
+        onPressed: onPressed,
+        style: OutlinedButton.styleFrom(
+          padding: const EdgeInsets.symmetric(vertical: 20),
+          side: const BorderSide(color: Colors.black12, width: 1),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
+        ),
+        child: Text(
+          label,
+          style: const TextStyle(
+            fontSize: 18,
+            fontWeight: FontWeight.w400,
+            color: Colors.black87,
+            letterSpacing: 0.5,
           ),
         ),
       ),
